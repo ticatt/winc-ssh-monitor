@@ -1,0 +1,130 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "code",
+  "id": "lab.ssh-metrics",
+  "name": "系统监控 · SSH Monitor",
+  "version": "1.0.0",
+  "winc": ">=0.4.0",
+  "license": "MIT",
+  "description": "监控当前 Linux SSH 主机与多卡 GPU。进程命令原样显示。Monitor Linux over SSH, including multiple GPUs. Process arguments are shown without masking.",
+  "permissions": [
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/.winc-bin/ssh-monitor.exe",
+      "args": []
+    },
+    {
+      "kind": "process",
+      "command": "python3",
+      "args": [
+        "-I",
+        "-B",
+        "-S",
+        "-"
+      ]
+    },
+    {
+      "kind": "process",
+      "command": "${plugin:dir}/.winc-bin/ssh-monitor",
+      "args": []
+    }
+  ],
+  "main": {
+    "command": {
+      "windows": "${plugin:dir}/.winc-bin/ssh-monitor.exe",
+      "default": "${plugin:dir}/.winc-bin/ssh-monitor"
+    },
+    "binaries": {
+      "linux-arm64": {
+        "url": "https://github.com/ticatt/winc-ssh-monitor/releases/download/v1.0.0/ssh-monitor-linux-arm64.zip",
+        "sha256": "ca4176ce94d6df87d7a597db9de2169f77b678f2b3a189849e7de9e5356be851",
+        "size": 20843580
+      },
+      "linux-x64": {
+        "url": "https://github.com/ticatt/winc-ssh-monitor/releases/download/v1.0.0/ssh-monitor-linux-x64.zip",
+        "sha256": "87043b8cfe7b7212e0b89465f7898919b25bcfb74b14f245e8405038ac6397b0",
+        "size": 21775469
+      },
+      "windows-arm64": {
+        "url": "https://github.com/ticatt/winc-ssh-monitor/releases/download/v1.0.0/ssh-monitor-windows-arm64.zip",
+        "sha256": "4ac57c4130faa9f74e646fa98a5255378eea664b2810da2b1d2fba0b6cf83631",
+        "size": 8338854
+      },
+      "windows-x64": {
+        "url": "https://github.com/ticatt/winc-ssh-monitor/releases/download/v1.0.0/ssh-monitor-windows-x64.zip",
+        "sha256": "c6aec1476f5bde82756a863921fb10fe86959153b0355699d035608e03d0bca5",
+        "size": 8475761
+      },
+      "macos-arm64": {
+        "url": "https://github.com/ticatt/winc-ssh-monitor/releases/download/v1.0.0/ssh-monitor-macos-arm64.zip",
+        "sha256": "04581e7b0c8aaf16c49e685a1e6d6c5ecfa364bda894d12be062e0c50d9c9c6f",
+        "size": 8156796
+      },
+      "macos-x64": {
+        "url": "https://github.com/ticatt/winc-ssh-monitor/releases/download/v1.0.0/ssh-monitor-macos-x64.zip",
+        "sha256": "604522320907911c2f55ba46962e860e5827719f6ac2823943a2723ba3a42bde",
+        "size": 8301855
+      }
+    }
+  },
+  "contributes": {
+    "pages": [
+      {
+        "id": "monitor",
+        "title": "系统监控 · Monitor",
+        "where": "sidebar",
+        "icon": "pulse.svg"
+      }
+    ],
+    "settings": [
+      {
+        "key": "language",
+        "title": "默认语言 / Language",
+        "description": "顶部的 EN 或 中 可切换当前会话的语言。Use EN or 中 in the toolbar to switch for this session.",
+        "type": "choice",
+        "options": [
+          "中文",
+          "English"
+        ],
+        "default": "中文"
+      },
+      {
+        "key": "interval",
+        "title": "采样间隔 / Interval (s)",
+        "description": "高延迟环境建议选择 5 或 10 秒。Use 5 or 10 seconds for high-latency connections.",
+        "type": "choice",
+        "options": [
+          "1",
+          "2",
+          "5",
+          "10",
+          "30"
+        ],
+        "default": "2"
+      },
+      {
+        "key": "fontSize",
+        "title": "面板字号 / Text size",
+        "description": "仅调整面板文字。更小 = Small, 紧凑 = Compact, 标准 = Standard.",
+        "type": "choice",
+        "options": [
+          "更小",
+          "紧凑",
+          "标准"
+        ],
+        "default": "紧凑"
+      },
+      {
+        "key": "summary",
+        "title": "状态栏摘要 / Status bar",
+        "description": "显示 CPU、内存和 GPU 平均占用。Show CPU, RAM and mean GPU usage.",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "categories": [
+    "tools"
+  ]
+}
